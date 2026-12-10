@@ -55,34 +55,34 @@ bash uninstall_zed.sh
 
 ## Installation in Wu
 
-1. Put the repository (or the extracted folder) in a permanent directory, for example:
+1. Clone or extract the repository anywhere (a temporary directory is fine):
 
    ```bash
-   mkdir -p ~/.config/wu/extensions
-   # final path: ~/.config/wu/extensions/uniappx/extension.toml
+   git clone https://github.com/tianchoy/Wu_uniappx_Plugin.git
+   cd Wu_uniappx_Plugin
    ```
 
-   Do not place it in Downloads and delete it later: Wu loads the extension through a symlink to this directory.
+   The source directory can be deleted after installation: the installer copies a self-contained copy into Wu's data directory, with no symlink involved.
 
 2. Run the installer:
 
    ```bash
-   cd ~/.config/wu/extensions/uniappx
    bash install.sh
    ```
 
-   It creates `~/Library/Application Support/Wu/extensions/installed/uniappx` as a symlink and adds `"TypeScript": ["uts", "ets"]` to `~/.config/wu/settings.json`. The original settings file is backed up as `settings.json.uniappx.bak`.
+   It copies the extension into `~/Library/Application Support/Wu/extensions/installed/uniappx` as a real directory and adds `"TypeScript": ["uts", "ets"]` to `~/.config/wu/settings.json`. The original settings file is backed up as `settings.json.uniappx.bak`. Re-running the installer updates the installed copy in place; the old source directory can be deleted at any time.
 
-   Use `bash install.sh --no-settings` to skip the settings change and configure file types yourself.
+   Use `bash install.sh --no-settings` to skip the settings change and configure file types yourself. Override the install location with `WU_EXTENSIONS_DIR` if needed.
 
 3. Restart Wu (`Cmd+Q` then reopen).
 
 Uninstall:
 
 ```bash
-cd ~/.config/wu/extensions/uniappx
 bash uninstall.sh
 ```
+
+This removes the installed directory and restores the `.uts` / `.ets` mapping in settings.json. It works even if the source repository has already been deleted (run the copy inside the installed directory if needed).
 
 ## Manual file type configuration
 
@@ -150,7 +150,7 @@ Syntax highlighting, indentation, brackets, and outline remain available; comple
 - **No highlighting**: restart the editor first. For Wu, check `~/Library/Logs/Wu/Wu.log` for `failed to load language UVue`.
 - **Grammar instantiation failures / editor version differences**: install the official Vue extension from the editor's extension marketplace, delete this extension's `grammars/` directory, and remove the whole `[grammars.vue]` section from `extension.toml`. Keep `grammar = "vue"` in `languages/uvue/config.toml`, then restart. This makes the extension reuse the official grammar.
 - **Do not** click `Rebuild Dev Extension` in Wu's extension page: it would try to rebuild the grammar from the repository URL, which this local/dev setup does not need.
-- **An `uniappx` directory already exists**: `install.sh` refuses to overwrite it; back it up manually first.
+- **Reinstalling / upgrading**: `install.sh` updates the installed directory in place; old symlinks from earlier versions are removed automatically.
 
 ## License
 
